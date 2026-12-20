@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<title>Rachel &amp; Adam | Camera Lens Guestbook 互動簽名錄影亭</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "PingFang HK", "Microsoft JhengHei", sans-serif; background: #e9e4dc; display: flex; justify-content: center; padding: 10px; }
+.poster { width: 794px; min-width: 794px; height: 1123px; background: linear-gradient(180deg, #fffdf9 0%, #f5ede0 100%); padding: 40px 46px 34px; position: relative; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+.border-outer { position: absolute; inset: 22px; border: 2px solid #c5a059; border-radius: 12px; pointer-events: none; }
+.border-inner { position: absolute; inset: 28px; border: 0.8px solid #d8be85; border-radius: 9px; pointer-events: none; }
+.header { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.couple-art-wrap { width: 225px; height: 122px; overflow: hidden; display: flex; justify-content: center; align-items: center; margin-bottom: 2px; }
+.couple-art-wrap img { width: 242px; height: auto; mix-blend-mode: multiply; clip-path: inset(8% 12% 0% 8%); transform: translate(-2px, 4px); }
+.names-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.deco-line { width: 52px; height: 1px; background: linear-gradient(90deg, transparent, #c5a059, transparent); }
+.names { font-family: "Georgia", serif; font-size: 40px; font-style: italic; color: #6b4c1e; line-height: 1.05; }
+.names span { font-size: 28px; color: #c5a059; margin: 0 4px; }
+.title { font-size: 21px; font-weight: 900; color: #3d2b1f; letter-spacing: 1.2px; margin-top: 4px; }
+.eng-sub { font-family: "Georgia", serif; font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #8c6829; margin-top: 2px; }
+.route-banner { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #4a1c24, #6b4c1e); color: #fffdf9; border: 2px solid #c5a059; font-size: 14.5px; font-weight: 900; padding: 6px 24px; border-radius: 22px; margin-top: 10px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(74, 28, 36, 0.25); }
+.route-banner b { color: #F7D560; }
+.cap-badge { display: inline-flex; align-items: center; background: #fff3cd; border: 1.5px solid #c5a059; color: #664d03; font-size: 14px; font-weight: 900; padding: 6px 20px; border-radius: 22px; margin-top: 9px; }
+.steps-section { display: flex; flex-direction: column; align-items: center; gap: 13px; width: 100%; }
+.touch-laptop-badge { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #fffdf8, #fff5e0); border: 1.8px solid #b88935; padding: 7px 24px 7px 16px; border-radius: 26px; box-shadow: 0 3px 10px rgba(184, 137, 53, 0.2); }
+.laptop-anim { position: relative; width: 44px; height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.laptop-screen { width: 36px; height: 22px; background: #1e1819; border: 2px solid #8c6829; border-radius: 4px 4px 1px 1px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.laptop-rec-dot { width: 5px; height: 5px; background: #e63946; border-radius: 50%; position: absolute; top: 3px; left: 3px; }
+.laptop-sign-wave { width: 18px; height: 5px; border-bottom: 2px solid #39FF14; border-radius: 50%; margin-top: 5px; }
+.laptop-base { width: 44px; height: 4px; background: #8c6829; border-radius: 0 0 4px 4px; }
+.touch-ripple { position: absolute; top: 7px; left: 18px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #F7D560; animation: rippleTap 1.6s infinite ease-out; pointer-events: none; }
+.touch-finger { position: absolute; top: 8px; left: 17px; font-size: 14px; line-height: 1; animation: fingerTap 1.6s infinite ease-in-out; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+@keyframes fingerTap { 0%, 100% { transform: translate(3px, 3px) scale(1); } 45% { transform: translate(0, 0) scale(0.88); } }
+@keyframes rippleTap { 0%, 35% { transform: scale(0.3); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+.touch-label-txt { font-size: 14.5px; font-weight: 900; color: #3d2b1f; letter-spacing: 0.3px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; }
+.card { background: #fff; border: 1.8px solid #e0c999; border-radius: 16px; padding: 17px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; }
+.step-pill { background: #8c6829; color: #fff; font-size: 13px; font-weight: 900; padding: 4px 15px; border-radius: 20px; white-space: nowrap; }
+.stage { width: 100%; height: 70px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+.action { font-size: 18px; font-weight: 900; color: #3d2b1f; }
+.sub { font-size: 13.5px; color: #6e5744; font-weight: 600; line-height: 1.48; }
+.red-tag { color: #c92a2a; font-weight: 900; }
+.rec-demo-btn { background: #e63946; color: #fff; font-size: 15.5px; font-weight: 900; padding: 10px 20px; border-radius: 25px; box-shadow: 0 4px 15px rgba(230, 57, 70, 0.45); animation: pulseBtn 1.8s infinite; }
+@keyframes pulseBtn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.mini-box { border: 2px solid #c5a059; border-radius: 8px; padding: 6px 5px; background: #fff8eb; font-size: 11.5px; font-weight: 900; color: #3d2b1f; white-space: nowrap; animation: stepGlow 2.4s infinite; }
+.mini-box b { display: block; background: #3d2b1f; color: #F7D560; padding: 2px 6px; border-radius: 4px; margin-top: 3px; font-size: 10.5px; white-space: nowrap; }
+.mini-box.pen-pick { border-color: #d9383a; background: #fff0f0; animation-delay: 1.4s; }
+.pen-dot-demo { display: inline-block; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #3d2b1f; margin-top: 3px; animation: colorCycle 2.4s infinite; }
+.mini-box:nth-child(3) { animation-delay: 0.7s; }
+@keyframes stepGlow { 0%, 100% { transform: scale(1); opacity: 0.65; } 30% { transform: scale(1.08); opacity: 1; } }
+@keyframes colorCycle { 0%, 32% { background: #FFBE98; } 33%, 65% { background: #39FF14; } 66%, 100% { background: #00D2FF; } }
+.cam-box { width: 94px; height: 62px; background: #1e1819; border: 1.5px solid #c5a059; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; position: relative; overflow: hidden; }
+.bubble { background: #F7D560; color: #3d0c11; font-size: 11.5px; font-weight: 900; padding: 2px 7px; border-radius: 10px; }
+.sign-txt { color: #39FF14; font-family: cursive; font-size: 14px; font-weight: 900; margin-top: 3px; animation: pulse 1.5s infinite; }
+.flash-box::after { content: "📸 定格拍照"; color: #F7D560; font-size: 11.5px; font-weight: 900; }
+.flash-light { position: absolute; inset: 0; background: #fff; animation: flash 2.2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+@keyframes flash { 0%, 70%, 100% { opacity: 0; } 80% { opacity: 0.95; } }
+.step4-box { background: #fff; border: 1.8px solid #c5a059; border-radius: 16px; padding: 17px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; }
+.tag-demo { background: #fff8eb; border: 2px solid #c5a059; border-radius: 12px; padding: 9px 10px; text-align: center; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 168px; }
+.vid-saved-pill { font-size: 11px; font-weight: 800; color: #6e5744; background: #f2e6cf; border: 1px solid #d8be85; padding: 2px 9px; border-radius: 999px; }
+.photo-save-btn-demo { font-size: 11.5px; font-weight: 900; color: #051b0e; background: #00E676; border: 1px solid #00a854; padding: 4px 10px; border-radius: 999px; animation: photoPulse 1.5s infinite ease-in-out; }
+@keyframes photoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); box-shadow: 0 0 8px rgba(0, 200, 83, 0.55); } }
+.tag-demo strong { display: block; color: #c92a2a; font-size: 12.5px; letter-spacing: 0.2px; margin-top: 1px; }
+.step4-info { flex: 1; min-width: 0; text-align: left; }
+.step4-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.step4-title-row h3 { font-size: 16.5px; font-weight: 900; color: #3d2b1f; }
+.step4-lines { display: flex; flex-direction: column; gap: 6px; font-size: 13.8px; color: #5c4938; line-height: 1.5; font-weight: 600; }
+.qr-img-wrap { background: #fff; padding: 6px; border: 1.5px solid #e0c999; border-radius: 12px; flex-shrink: 0; }
+.qr-img-wrap img { display: block; width: 96px; height: 96px; object-fit: contain; }
+.footer { text-align: center; color: #8c6829; font-size: 13px; font-weight: 600; letter-spacing: 1px; }
+.vid-tool-bar { position: fixed; top: 14px; right: 16px; z-index: 90; display: flex; gap: 8px; }
+.vid-tool-btn { background: #3d2b1f; color: #F7D560; border: 2px solid #c5a059; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+.vid-tool-btn:hover { background: #5a402e; }
+.reel-stage { position: fixed; inset: 0; z-index: 100; background: #1c1410; display: none; justify-content: center; align-items: center; }
+.reel-stage.active { display: flex; }
+.reel-phone-frame { width: 450px; height: 800px; background: linear-gradient(180deg, #fffdf9 0%, #f5ede0 100%); border: 3px solid #c5a059; border-radius: 26px; padding: 26px 28px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.75); }
+.reel-phone-frame::before { content: ""; position: absolute; inset: 12px; border: 1.5px solid #c5a059; border-radius: 18px; pointer-events: none; }
+.reel-slide { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 13px; width: 100%; animation: slidePopIn 0.35s ease-out; }
+.reel-slide.show { display: flex; }
+@keyframes slidePopIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.reel-pill { background: #8c6829; color: #fff; font-size: 16px; font-weight: 900; padding: 5px 20px; border-radius: 999px; letter-spacing: 1px; }
+.reel-h1 { font-size: 28px; font-weight: 900; color: #3d2b1f; line-height: 1.3; }
+.reel-p { font-size: 18px; font-weight: 700; color: #5c4938; line-height: 1.5; }
+.reel-visual-box { background: #fff; border: 2px solid #e0c999; border-radius: 18px; padding: 18px 20px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 6px 18px rgba(197, 160, 89, 0.18); }
+.reel-progress { position: absolute; bottom: 20px; left: 28px; right: 28px; display: flex; gap: 6px; }
+.reel-dot { flex: 1; height: 5px; border-radius: 99px; background: rgba(140, 104, 41, 0.25); transition: background 0.2s; }
+.reel-dot.on { background: #8c6829; }
+@media print { body { background: none; padding: 0; } .poster { box-shadow: none; } .vid-tool-bar, .reel-stage { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="vid-tool-bar" id="vidToolBar">
+  <button class="vid-tool-btn" id="previewReelBtn">▶️ 預覽 18.5 秒分幕動畫</button>
+  <button class="vid-tool-btn" id="recordReelBtn">🎬 錄製並下載 18.5 秒短片</button>
+</div>
+
+<div class="reel-stage" id="reelStage">
+  <div class="reel-phone-frame" id="reelFrame">
+    <!-- 第 1 幕（2.5 秒）：片頭迎賓（已拿掉「再來」） -->
+    <div class="reel-slide" data-step="0">
+      <div style="width:210px;height:124px;overflow:hidden;display:flex;justify-content:center;align-items:center;">
+        <img src="couple.png" alt="Rachel & Adam" style="width:230px;height:auto;mix-blend-mode:multiply;clip-path:inset(8% 12% 0% 8%);" />
+      </div>
+      <div style="font-family:Georgia,serif;font-size:40px;font-style:italic;color:#6b4c1e;line-height:1.05;">Rachel <span style="color:#c5a059;">&amp;</span> Adam</div>
+      <div>
+        <div class="reel-h1" style="font-size:26px;">📸 互動簽名錄影亭</div>
+        <div style="font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:2px;color:#8c6829;margin-top:2px;">Camera Lens Guestbook</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#3d151c,#6b4c1e);color:#fff;font-size:16.5px;font-weight:900;padding:12px 22px;border-radius:18px;border:2.5px solid #F7D560;line-height:1.45;box-shadow:0 8px 22px rgba(61,21,28,0.38);">
+        📍 歡迎當日先到 <span style="color:#F7D560;text-decoration:underline;text-underline-offset:3px;">接待處 (Reception)</span> 簽到<br>➡️ <span style="color:#F7D560;">拍攝祝福留言</span>
+      </div>
+    </div>
+
+    <!-- 第 2 幕（3.0 秒）：最佳入鏡人數 ＋ 觸控螢幕互動提示 -->
+    <div class="reel-slide" data-step="1">
+      <div class="reel-pill">TIPS</div>
+      <div class="reel-h1">入鏡人數與觸控操作</div>
+      <div style="background:#fff3cd;color:#664d03;font-size:15.5px;font-weight:900;padding:8px 18px;border-radius:999px;border:1.5px solid #c5a059;">👥 最佳入鏡人數：建議 1–2 人（最多 3 人）</div>
+      <div class="reel-visual-box" style="padding:22px 18px;gap:14px;">
+        <div class="laptop-anim" style="transform:scale(1.75);margin:10px 0;">
+          <div class="laptop-screen"><span class="laptop-rec-dot"></span><span class="laptop-sign-wave"></span></div>
+          <div class="laptop-base"></div>
+          <span class="touch-ripple"></span><span class="touch-finger">👆</span>
+        </div>
+        <div style="font-size:17px;font-weight:900;color:#3d2b1f;line-height:1.45;margin-top:4px;">
+          Touch Screen 觸控螢幕<br><span style="color:#8c6829;">用手指在畫面上簽名留念 ✨</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第 3 幕（2.5 秒）：STEP 1 -->
+    <div class="reel-slide" data-step="2">
+      <div class="reel-pill">STEP 1</div>
+      <div class="reel-h1">點擊開始錄影</div>
+      <div class="reel-visual-box" style="padding:26px 18px;">
+        <div class="rec-demo-btn" style="font-size:22px;padding:14px 32px;">🔴 開始錄影</div>
+      </div>
+      <div class="reel-p">按下螢幕下方紅色按鈕<br>（美肌已自動開啟 ✨）</div>
+    </div>
+
+    <!-- 第 4 幕（2.5 秒）：STEP 2 -->
+    <div class="reel-slide" data-step="3">
+      <div class="reel-pill">STEP 2</div>
+      <div class="reel-h1">填資料及選畫筆顏色</div>
+      <div class="reel-visual-box" style="flex-direction:row;gap:10px;padding:24px 12px;">
+        <div class="mini-box" style="font-size:15px;padding:10px;">1.關係<b style="font-size:14px;padding:4px 8px;">舅父</b></div>
+        <span style="font-weight:900;font-size:18px;">+</span>
+        <div class="mini-box" style="font-size:15px;padding:10px;">2.檯號<b style="font-size:14px;padding:4px 8px;">T8</b></div>
+        <span style="font-weight:900;font-size:18px;">+</span>
+        <div class="mini-box pen-pick" style="font-size:15px;padding:10px;">3.筆色<div class="pen-dot-demo" style="width:20px;height:20px;"></div></div>
+      </div>
+      <div class="reel-p">選關係、檯號、筆色（可填名字）<br>確認後倒數 <strong>3 秒</strong> 開拍</div>
+    </div>
+
+    <!-- 第 5 幕（3.0 秒）：STEP 3 -->
+    <div class="reel-slide" data-step="4">
+      <div class="reel-pill">STEP 3</div>
+      <div class="reel-h1">一邊留言一邊簽名 ➔ 拍照</div>
+      <div class="reel-visual-box" style="flex-direction:row;gap:12px;padding:22px 12px;">
+        <div class="cam-box" style="width:140px;height:92px;">
+          <div class="bubble" style="font-size:15px;padding:4px 10px;">💬 一邊留言</div>
+          <div class="sign-txt" style="font-size:18px;margin-top:6px;">✍️ 一邊簽名</div>
+        </div>
+        <span style="font-weight:900;font-size:20px;">➔</span>
+        <div class="cam-box flash-box" style="width:140px;height:92px;"><div class="flash-light"></div></div>
+      </div>
+      <div class="reel-p">可按 <span class="red-tag">「➕ 加時」</span><br>最後 <span class="red-tag">5 秒</span> 定格拍照</div>
+    </div>
+
+    <!-- 第 6 幕（3.0 秒）：STEP 4 -->
+    <div class="reel-slide" data-step="5">
+      <div class="reel-pill">STEP 4</div>
+      <div class="reel-h1">另存相片、記下檔名、掃碼領取</div>
+      <div class="reel-visual-box" style="gap:10px;">
+        <div class="photo-save-btn-demo" style="font-size:16px;padding:6px 16px;">💾 點擊另存相片</div>
+        <div style="font-size:18px;font-weight:900;color:#c92a2a;">📁 T8_舅父_193025</div>
+        <img src="qr.png" alt="QR Code" style="width:110px;height:110px;border:2px solid #e0c999;border-radius:10px;padding:4px;" />
+      </div>
+      <div class="reel-p">影片會自動儲存，按下方可 <strong>【💾 另存相片】</strong><br>記下檔名掃碼下載（⏳ 約 5 分鐘上載雲端）</div>
+    </div>
+
+    <!-- 第 7 幕（2.0 秒）：Ending -->
+    <div class="reel-slide" data-step="6">
+      <div style="width:165px;height:100px;overflow:hidden;display:flex;justify-content:center;align-items:center;">
+        <img src="couple.png" alt="Rachel & Adam" style="width:180px;height:auto;mix-blend-mode:multiply;clip-path:inset(8% 12% 0% 8%);" />
+      </div>
+      <div style="font-family:Georgia,serif;font-size:18.5px;font-style:italic;font-weight:700;color:#6b4c1e;line-height:1.4;padding:0 6px;">Thank you for celebrating with us — see you in front of the lens!</div>
+      <div style="font-size:20px;font-weight:900;color:#3d2b1f;line-height:1.4;">🥂 感謝蒞臨・期待在鏡頭前見到您！</div>
+      <div style="width:90px;height:2px;background:linear-gradient(90deg,transparent,#c5a059,transparent);"></div>
+      <div style="font-family:Georgia,serif;font-size:32px;font-style:italic;color:#6b4c1e;line-height:1.1;">Rachel <span style="color:#c5a059;">&amp;</span> Adam</div>
+      <div style="font-size:15px;font-weight:800;letter-spacing:3.5px;color:#8c6829;">2027.01.05</div>
+    </div>
+
+    <div class="reel-progress" id="reelProgress">
+      <div class="reel-dot"></div><div class="reel-dot"></div><div class="reel-dot"></div>
+      <div class="reel-dot"></div><div class="reel-dot"></div><div class="reel-dot"></div>
+      <div class="reel-dot"></div>
+    </div>
+  </div>
+</div>
+<!-- 原本完整 A4 直向列印海報（已拿掉「再來」） -->
+<div class="poster">
+  <div class="border-outer"></div>
+  <div class="border-inner"></div>
+
+  <div class="header">
+    <div class="couple-art-wrap"><img src="couple.png" alt="Rachel & Adam"></div>
+    <div class="names-wrap"><div class="deco-line"></div><div class="names">Rachel <span>&amp;</span> Adam</div><div class="deco-line"></div></div>
+    <div class="title">📸 互動簽名錄影亭</div>
+    <div class="eng-sub">Camera Lens Guestbook</div>
+    <div class="route-banner">📍 歡迎當日先到 <b>接待處 (Reception)</b> 簽到 ➡️ <b>拍攝祝福留言</b></div>
+    <div class="cap-badge">👥 最佳入鏡人數：每次建議 1–2 人入鏡（最多 3 人，多人請分批拍攝）</div>
+  </div>
+
+  <div class="steps-section">
+    <div class="touch-laptop-badge">
+      <div class="laptop-anim">
+        <div class="laptop-screen"><span class="laptop-rec-dot"></span><span class="laptop-sign-wave"></span></div>
+        <div class="laptop-base"></div>
+        <span class="touch-ripple"></span><span class="touch-finger">👆</span>
+      </div>
+      <span class="touch-label-txt">Touch Screen 觸控螢幕，用手指在畫面上簽名留念</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-pill">STEP 1</div>
+        <div class="stage"><div class="rec-demo-btn">🔴 開始錄影</div></div>
+        <div class="action">點擊開始錄影</div>
+        <div class="sub">按螢幕下方紅鈕（美肌已開 ✨）</div>
+      </div>
+
+      <div class="card">
+        <div class="step-pill">STEP 2</div>
+        <div class="stage">
+          <div class="mini-box">1.關係<b>舅父</b></div><span>+</span>
+          <div class="mini-box">2.檯號<b>T8</b></div><span>+</span>
+          <div class="mini-box pen-pick">3.筆色<div class="pen-dot-demo"></div></div>
+        </div>
+        <div class="action">填資料及選畫筆顏色</div>
+        <div class="sub">選關係、檯號、筆色<br>可填名字，確認後倒數 3 秒開拍</div>
+      </div>
+
+      <div class="card">
+        <div class="step-pill">STEP 3</div>
+        <div class="stage">
+          <div class="cam-box"><div class="bubble">💬 一邊留言</div><div class="sign-txt">✍️ 一邊簽名</div></div>
+          <span>➔</span>
+          <div class="cam-box flash-box"><div class="flash-light"></div></div>
+        </div>
+        <div class="action">一邊留言一邊簽名➔拍照</div>
+        <div class="sub">可按 <span class="red-tag">「➕ 加時」</span>，最後 <span class="red-tag">5 秒</span> 定格拍照</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step4-box">
+    <div class="tag-demo">
+      <span class="vid-saved-pill">🎬 影片會自動存 ✓</span>
+      <span class="photo-save-btn-demo">💾 點擊另存相片</span>
+      <strong>T8_舅父_193025</strong>
+    </div>
+    <div class="step4-info">
+      <div class="step4-title-row">
+        <span class="step-pill">STEP 4</span>
+        <h3>另存相片、記下檔名、掃描 QR Code 領取留念</h3>
+      </div>
+      <div class="step4-lines">
+        <div>影片會自動儲存，按螢幕下方可 <span class="red-tag">【💾 另存相片】</span>。</div>
+        <div>記下 <span class="red-tag">檔案名稱 (如 T8_舅父_193025)</span> 掃碼下載（⏳ 約 <span class="red-tag">5 分鐘</span> 上載雲端）。</div>
+      </div>
+    </div>
+    <div class="qr-img-wrap"><img src="qr.png" alt="QR Code"></div>
+  </div>
+
+  <div class="footer">Camera Lens Guestbook &bull; Thank You For Celebrating With Us ♡</div>
+</div>
+
+<script>
+const reelStage = document.getElementById('reelStage');
+const slides = Array.from(document.querySelectorAll('.reel-slide'));
+const dots = Array.from(document.querySelectorAll('.reel-dot'));
+const vidToolBar = document.getElementById('vidToolBar');
+const slideDurations = Array.of(2500, 3000, 2500, 2500, 3000, 3000, 2000);
+
+function showSlide(idx) {
+  slides.forEach((s, i) => s.classList.toggle('show', i === idx));
+  dots.forEach((d, i) => d.classList.toggle('on', i <= idx));
+}
+
+function playReel(onComplete) {
+  reelStage.classList.add('active');
+  let step = 0;
+  function nextStep() {
+    if (step < slides.length) {
+      showSlide(step);
+      const wait = slideDurations[step] || 2500;
+      step++;
+      setTimeout(nextStep, wait);
+    } else {
+      reelStage.classList.remove('active');
+      if (onComplete) onComplete();
+    }
+  }
+  nextStep();
+}
+
+document.getElementById('previewReelBtn').onclick = () => playReel();
+
+document.getElementById('recordReelBtn').onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: 'browser', frameRate: 30 },
+      preferCurrentTab: true
+    });
+    vidToolBar.style.display = 'none';
+    const mime = Array.of('video/mp4', 'video/webm;codecs=vp9', 'video/webm').find(m => MediaRecorder.isTypeSupported(m)) || '';
+    const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+    const chunks = Array.of();
+    const rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(stream);
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(tr => tr.stop());
+      vidToolBar.style.display = 'flex';
+      const url = URL.createObjectURL(new Blob(chunks, { type: mime || 'video/webm' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rachel_Adam_Guestbook_Guide.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    };
+    rec.start();
+    playReel(() => { if (rec.state !== 'inactive') rec.stop(); });
+  } catch (err) {
+    vidToolBar.style.display = 'flex';
+  }
+};
+</script>
+</body>
+</html>
+
